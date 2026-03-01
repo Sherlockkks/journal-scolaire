@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Colibri — Journal Scolaire | CRMEF Rabat</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=Abril+Fatface&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --emerald: #0d6e4f;
+  --emerald-light: #16a370;
+  --gold: #d4a017;
+  --gold-light: #f0c040;
+  --cream: #faf6ee;
+  --ink: #1a1208;
+  --rust: #c0442a;
+  --sky: #2980b9;
+  --lavender: #7b52ab;
+  --coral: #e05c3a;
+  --sage: #7aab6e;
+  --midnight: #0f1f2e;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ══════════════════════════════════════
+   NAV
+══════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(13,110,79,0.97);
+  backdrop-filter: blur(12px);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 56px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+.nav-logo {
+  font-family: 'Abril Fatface', serif;
+  color: var(--gold-light);
+  font-size: 1.4rem;
+  margin-right: 2rem;
+  white-space: nowrap;
+}
+.nav-links {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-link {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 0 0.9rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  transition: all 0.2s;
+  border-bottom: 3px solid transparent;
+}
+.nav-link:hover {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold-light);
+  background: rgba(255,255,255,0.05);
+}
+
+/* ══════════════════════════════════════
+   HERO / MASTHEAD
+══════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #062a1c 0%, #0d6e4f 45%, #1a8a5e 70%, #c0442a 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding-top: 56px;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M0 0h40v40H0V0zm40 40h40v40H40V40zm0-40h2l-2 2V0zm0 4l4-4h2l-6 6V4zm0 4l8-8h2L40 10V8zm0 4L52 0h2L40 14v-2zm0 4L56 0h2L40 18v-2zm0 4L60 0h2L40 22v-2zm0 4L64 0h2L40 26v-2zm0 4L68 0h2L40 30v-2zm0 4L72 0h2L40 34v-2zm0 4L76 0h2L40 38v-2zm0 4L80 0v2L42 40h-2zm4 0L80 4v2L46 40h-2zm4 0L80 8v2L50 40h-2zm4 0L80 12v2L54 40h-2zm4 0L80 16v2L58 40h-2zm4 0L80 20v2L62 40h-2zm4 0L80 24v2L66 40h-2zm4 0L80 28v2L70 40h-2zm4 0L80 32v2L74 40h-2zm4 0L80 36v2L78 40h-2zm4 0L80 40v0h-2l0 0z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-colibri {
+  font-size: 10rem;
+  position: absolute;
+  top: 10%;
+  right: 8%;
+  opacity: 0.12;
+  animation: float 6s ease-in-out infinite;
+  user-select: none;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+}
+.hero-eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  color: var(--gold-light);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+.hero-title {
+  font-family: 'Abril Fatface', serif;
+  font-size: clamp(5rem, 15vw, 10rem);
+  color: #fff;
+  line-height: 0.9;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.4);
+  letter-spacing: -2px;
+}
+.hero-title span {
+  color: var(--gold-light);
+  display: block;
+}
+.hero-tagline {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: rgba(255,255,255,0.7);
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  margin-top: 1.5rem;
+}
+.hero-meta {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-top: 3rem;
+  flex-wrap: wrap;
+}
+.hero-badge {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  padding: 0.6rem 1.4rem;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.5);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:0.5} 50%{opacity:1} }
+.hero-scroll::after {
+  content: '↓';
+  font-size: 1.2rem;
+}
+
+/* ══════════════════════════════════════
+   SECTION WRAPPER
+══════════════════════════════════════ */
+section {
+  padding: 5rem 0;
+  position: relative;
+}
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+.section-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  margin-bottom: 2.5rem;
+}
+.divider {
+  width: 60px;
+  height: 4px;
+  border-radius: 2px;
+  margin-bottom: 2rem;
+}
+
+/* ══════════════════════════════════════
+   EDITORIAL
+══════════════════════════════════════ */
+#editorial {
+  background: var(--cream);
+}
+.editorial-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 4rem;
+  align-items: start;
+}
+.editorial-dropcap {
+  font-family: 'Abril Fatface', serif;
+  font-size: 8rem;
+  line-height: 1;
+  color: var(--emerald);
+  float: left;
+  margin-right: 0.2em;
+  margin-top: 0.05em;
+  line-height: 0.85;
+}
+.editorial-text {
+  font-size: 1.1rem;
+  line-height: 1.9;
+  color: #2d2010;
+}
+.editorial-quote {
+  border-left: 5px solid var(--gold);
+  padding: 1.5rem 2rem;
+  margin: 2rem 0;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--emerald);
+  background: rgba(13,110,79,0.05);
+  border-radius: 0 8px 8px 0;
+}
+.editorial-sidebar {
+  background: var(--emerald);
+  color: #fff;
+  border-radius: 16px;
+  padding: 2.5rem;
+  position: sticky;
+  top: 80px;
+}
+.editorial-sidebar h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+  color: var(--gold-light);
+}
+.team-member {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.team-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  background: rgba(255,255,255,0.15);
+  flex-shrink: 0;
+}
+.team-info { flex: 1; }
+.team-name { font-weight: 600; font-size: 0.9rem; }
+.team-role { font-size: 0.75rem; opacity: 0.7; margin-top: 0.1rem; }
+
+@media (max-width: 768px) {
+  .editorial-grid { grid-template-columns: 1fr; }
+  .editorial-dropcap { font-size: 5rem; }
+}
+
+/* ══════════════════════════════════════
+   ETABLISSEMENT
+══════════════════════════════════════ */
+#etablissement {
+  background: var(--midnight);
+  color: #fff;
+}
+#etablissement .section-label { color: var(--gold-light); }
+#etablissement .section-title { color: #fff; }
+#etablissement .divider { background: var(--gold); }
+.etab-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+.etab-text {
+  line-height: 1.9;
+  color: rgba(255,255,255,0.8);
+  font-size: 1rem;
+}
+.etab-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.stat-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform 0.3s;
+}
+.stat-card:hover { transform: translateY(-4px); }
+.stat-number {
+  font-family: 'Abril Fatface', serif;
+  font-size: 2.5rem;
+  color: var(--gold-light);
+  display: block;
+}
+.stat-label {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.6);
+  margin-top: 0.3rem;
+}
+.etab-map {
+  grid-column: 1 / -1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 2rem;
+  margin-top: 1rem;
+}
+.etab-map h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold-light);
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+}
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+.map-item {
+  text-align: center;
+  padding: 1rem;
+  background: rgba(255,255,255,0.06);
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.map-icon { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+.map-name { font-size: 0.8rem; color: rgba(255,255,255,0.7); }
+@media(max-width:768px){
+  .etab-grid{grid-template-columns:1fr}
+  .map-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ══════════════════════════════════════
+   PERSONNALITÉ DU NUMÉRO
+══════════════════════════════════════ */
+#personnalite {
+  background: linear-gradient(135deg, #fff9f0 0%, #fff3e0 100%);
+}
+.perso-layout {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+.perso-portrait {
+  width: 280px;
+  height: 340px;
+  background: linear-gradient(160deg, var(--emerald) 0%, #0a4d38 100%);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 20px 20px 60px rgba(13,110,79,0.3), -10px -10px 40px rgba(255,255,255,0.8);
+  flex-shrink: 0;
+}
+.perso-portrait::before {
+  content: '';
+  position: absolute;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  top: -50px; right: -50px;
+}
+.perso-icon {
+  font-size: 5rem;
+  z-index: 1;
+}
+.perso-portrait-name {
+  color: #fff;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 0 1rem;
+  z-index: 1;
+  margin-top: 1rem;
+}
+.perso-portrait-title {
+  color: var(--gold-light);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  z-index: 1;
+  text-align: center;
+  padding: 0 1rem;
+}
+.perso-badge {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  border-radius: 100px;
+  z-index: 2;
+}
+.perso-content .section-label { color: var(--rust); }
+.perso-content .divider { background: var(--rust); }
+.perso-quote-big {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-style: italic;
+  color: var(--emerald);
+  line-height: 1.5;
+  margin-bottom: 2rem;
+}
+.perso-body { line-height: 1.9; color: #3d2a10; margin-bottom: 1.5rem; }
+.perso-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+.perso-tag {
+  background: var(--emerald);
+  color: #fff;
+  padding: 0.3rem 0.9rem;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+@media(max-width:768px){
+  .perso-layout{grid-template-columns:1fr;justify-items:center}
+  .perso-portrait{width:220px;height:260px}
+}
+
+/* ══════════════════════════════════════
+   MONDE DES CRÉATURES
+══════════════════════════════════════ */
+#creatures {
+  background: #0f2a1a;
+  color: #fff;
+}
+#creatures .section-label { color: var(--sage); }
+#creatures .section-title { color: #fff; }
+#creatures .divider { background: var(--sage); }
+.creatures-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+.creature-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s;
+  cursor: default;
+}
+.creature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  border-color: var(--sage);
+}
+.creature-img {
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  position: relative;
+  overflow: hidden;
+}
+.creature-body {
+  padding: 1.2rem;
+}
+.creature-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+  color: var(--gold-light);
+}
+.creature-latin {
+  font-style: italic;
+  font-size: 0.75rem;
+  opacity: 0.6;
+  margin-bottom: 0.8rem;
+}
+.creature-fact {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  opacity: 0.8;
+}
+.creature-status {
+  display: inline-block;
+  margin-top: 0.8rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.status-en-danger { background: #c0442a33; color: #ff7c6a; border: 1px solid #c0442a66; }
+.status-vulnerable { background: #d4a01733; color: var(--gold-light); border: 1px solid #d4a01766; }
+.status-ok { background: #16a37033; color: var(--sage); border: 1px solid #16a37066; }
+
+/* ══════════════════════════════════════
+   LE SAVIEZ-VOUS
+══════════════════════════════════════ */
+#saviezvous {
+  background: var(--cream);
+}
+.saviez-intro { max-width: 600px; margin-bottom: 3rem; }
+.saviez-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+.saviez-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.8rem;
+  border-top: 5px solid;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  transition: transform 0.3s;
+}
+.saviez-card:hover { transform: translateY(-4px); }
+.saviez-card:nth-child(1) { border-color: var(--emerald); }
+.saviez-card:nth-child(2) { border-color: var(--sky); }
+.saviez-card:nth-child(3) { border-color: var(--rust); }
+.saviez-card:nth-child(4) { border-color: var(--lavender); }
+.saviez-card:nth-child(5) { border-color: var(--gold); }
+.saviez-card:nth-child(6) { border-color: var(--sage); }
+.saviez-num {
+  font-family: 'Abril Fatface', serif;
+  font-size: 3rem;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  opacity: 0.15;
+}
+.saviez-icon { font-size: 2rem; display: block; margin-bottom: 0.8rem; }
+.saviez-fact {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #2a2010;
+  font-weight: 500;
+}
+.saviez-choc {
+  background: linear-gradient(135deg, var(--emerald) 0%, #0a4d38 100%);
+  border-radius: 20px;
+  padding: 3rem;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.saviez-choc::before {
+  content: '!';
+  position: absolute;
+  font-family: 'Abril Fatface', serif;
+  font-size: 20rem;
+  color: rgba(255,255,255,0.04);
+  top: -50px; right: 20px;
+  line-height: 1;
+}
+.choc-number {
+  font-family: 'Abril Fatface', serif;
+  font-size: 5rem;
+  color: var(--gold-light);
+  display: block;
+  line-height: 1;
+}
+.choc-label { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-style: italic; margin-top: 0.5rem; }
+.choc-desc { opacity: 0.8; margin-top: 1rem; font-size: 0.95rem; max-width: 400px; margin-inline: auto; }
+@media(max-width:768px){
+  .saviez-grid{grid-template-columns:1fr}
+}
+
+/* ══════════════════════════════════════
+   CULTURE & SCIENCE
+══════════════════════════════════════ */
+#culture {
+  background: linear-gradient(160deg, #1a0a2e 0%, #2d1b4e 100%);
+  color: #fff;
+}
+#culture .section-label { color: var(--lavender); }
+#culture .section-title { color: #fff; }
+#culture .divider { background: var(--lavender); }
+.culture-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid rgba(255,255,255,0.1);
+  margin-bottom: 2.5rem;
+}
+.culture-tab {
+  padding: 0.8rem 1.8rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.5);
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.3s;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+.culture-tab.active {
+  color: #fff;
+  border-bottom-color: var(--lavender);
+}
+.culture-panel { display: none; }
+.culture-panel.active { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.culture-item {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 1.5rem;
+  transition: all 0.3s;
+}
+.culture-item:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: var(--lavender);
+  transform: scale(1.02);
+}
+.culture-item-icon { font-size: 2rem; display: block; margin-bottom: 0.8rem; }
+.culture-item h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  margin-bottom: 0.6rem;
+  color: var(--gold-light);
+}
+.culture-item p { font-size: 0.9rem; line-height: 1.7; opacity: 0.8; }
+@media(max-width:768px){
+  .culture-panel.active{grid-template-columns:1fr}
+  .culture-tab{padding:0.7rem 1rem;font-size:0.8rem}
+}
+
+/* ══════════════════════════════════════
+   COIN DÉTENTE
+══════════════════════════════════════ */
+#detente {
+  background: linear-gradient(135deg, #fff5f0 0%, #fff0f5 100%);
+}
+#detente .section-label { color: var(--coral); }
+#detente .divider { background: var(--coral); }
+
+/* Devinettes */
+.devinettes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+.devinette {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.5rem;
+  border: 2px solid transparent;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+}
+.devinette:hover { border-color: var(--coral); transform: translateY(-2px); }
+.devinette .q { font-weight: 600; color: var(--ink); font-size: 0.95rem; line-height: 1.5; margin-bottom: 1rem; }
+.devinette .rep {
+  background: var(--coral);
+  color: #fff;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: all 0.4s;
+}
+.devinette.revealed .rep { max-height: 60px; opacity: 1; }
+.devinette-hint { font-size: 0.75rem; color: var(--coral); margin-top: 0.5rem; opacity: 0.8; }
+
+/* Quiz */
+.quiz-section {
+  background: var(--emerald);
+  border-radius: 20px;
+  padding: 2.5rem;
+  color: #fff;
+  margin-bottom: 3rem;
+}
+.quiz-section h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--gold-light);
+}
+.quiz-section p { opacity: 0.8; margin-bottom: 2rem; }
+.quiz-question-wrap { display: none; }
+.quiz-question-wrap.active { display: block; }
+.quiz-q-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+.quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.quiz-opt {
+  background: rgba(255,255,255,0.12);
+  border: 2px solid rgba(255,255,255,0.2);
+  color: #fff;
+  padding: 0.9rem 1.2rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-align: left;
+  transition: all 0.25s;
+  font-family: 'DM Sans', sans-serif;
+}
+.quiz-opt:hover { background: rgba(255,255,255,0.2); border-color: var(--gold-light); }
+.quiz-opt.correct { background: #16a370; border-color: #0d6e4f; pointer-events: none; }
+.quiz-opt.wrong { background: #c0442a; border-color: #9a2a1a; pointer-events: none; }
+.quiz-opt.reveal { background: rgba(212,160,23,0.3); border-color: var(--gold-light); pointer-events: none; }
+.quiz-feedback {
+  margin-top: 1rem;
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  font-weight: 600;
+  display: none;
+}
+.quiz-feedback.show { display: block; }
+.quiz-feedback.good { background: rgba(22,163,112,0.25); border: 1px solid #16a370; }
+.quiz-feedback.bad { background: rgba(192,68,42,0.25); border: 1px solid #c0442a; }
+.quiz-next {
+  margin-top: 1.2rem;
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-family: 'DM Sans', sans-serif;
+  display: none;
+  transition: opacity 0.2s;
+}
+.quiz-next.show { display: inline-block; }
+.quiz-next:hover { opacity: 0.85; }
+.quiz-counter { font-size: 0.8rem; opacity: 0.6; margin-bottom: 1rem; }
+.quiz-score-screen {
+  text-align: center;
+  display: none;
+}
+.quiz-score-screen.show { display: block; }
+.score-big {
+  font-family: 'Abril Fatface', serif;
+  font-size: 5rem;
+  color: var(--gold-light);
+  line-height: 1;
+}
+.score-msg { font-size: 1.2rem; margin-top: 1rem; opacity: 0.9; }
+.quiz-restart {
+  margin-top: 1.5rem;
+  background: rgba(255,255,255,0.2);
+  border: 2px solid rgba(255,255,255,0.4);
+  color: #fff;
+  padding: 0.8rem 2rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+}
+.quiz-restart:hover { background: rgba(255,255,255,0.3); }
+
+/* Mots mêlés */
+.motsmeles-section { background: #fff; border-radius: 20px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+.motsmeles-section h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.5rem; }
+.motsmeles-section p { color: #666; font-size: 0.9rem; margin-bottom: 1.5rem; }
+.mm-layout { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: start; }
+.mm-grid-wrap { overflow-x: auto; }
+#mm-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 36px);
+  gap: 2px;
+  user-select: none;
+}
+.mm-cell {
+  width: 36px; height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #f5f5f5;
+  border: 2px solid transparent;
+  transition: all 0.15s;
+  text-transform: uppercase;
+}
+.mm-cell:hover { background: #e8f5e9; border-color: var(--emerald); }
+.mm-cell.selected { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+.mm-cell.found { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.mm-words {
+  min-width: 160px;
+}
+.mm-words h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 1rem; color: #555; letter-spacing: 0.05em; text-transform: uppercase; }
+.mm-word {
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  background: #f5f5f5;
+  color: #555;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.mm-word.found { background: var(--gold); color: var(--ink); text-decoration: line-through; }
+.mm-congrats {
+  display: none;
+  background: var(--emerald);
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+  border-radius: 10px;
+  margin-top: 1rem;
+  font-weight: 700;
+}
+.mm-congrats.show { display: block; }
+@media(max-width:768px){
+  .devinettes-grid{grid-template-columns:1fr}
+  .quiz-options{grid-template-columns:1fr}
+  .mm-layout{grid-template-columns:1fr}
+}
+
+/* ══════════════════════════════════════
+   VIE SCOLAIRE
+══════════════════════════════════════ */
+#viescolaire {
+  background: var(--midnight);
+  color: #fff;
+}
+#viescolaire .section-label { color: var(--sky); }
+#viescolaire .section-title { color: #fff; }
+#viescolaire .divider { background: var(--sky); }
+.viescolaire-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 3rem;
+}
+/* Timeline */
+.timeline { position: relative; padding-left: 2.5rem; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0.6rem;
+  top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--sky), var(--lavender), var(--sage));
+  border-radius: 2px;
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 2rem;
+}
+.timeline-dot {
+  position: absolute;
+  left: -2.1rem;
+  top: 0.3rem;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--sky);
+  border: 3px solid var(--midnight);
+  box-shadow: 0 0 0 3px var(--sky);
+}
+.timeline-date {
+  font-size: 0.75rem;
+  color: var(--sky);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+.timeline-event {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.timeline-desc {
+  font-size: 0.88rem;
+  opacity: 0.65;
+  line-height: 1.6;
+}
+/* Temoignages */
+.temoignages h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold-light);
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+.temoignage {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 1.3rem;
+  margin-bottom: 1rem;
+  position: relative;
+}
+.temoignage::before {
+  content: '"';
+  position: absolute;
+  top: -0.3rem; left: 1rem;
+  font-family: 'Abril Fatface', serif;
+  font-size: 3rem;
+  color: var(--sky);
+  opacity: 0.5;
+  line-height: 1;
+}
+.temo-text { font-style: italic; font-size: 0.9rem; opacity: 0.85; padding-top: 0.5rem; line-height: 1.6; }
+.temo-author { font-size: 0.8rem; color: var(--sky); font-weight: 600; margin-top: 0.8rem; }
+/* Agenda */
+.agenda {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-top: 2rem;
+}
+.agenda-header {
+  background: var(--sky);
+  padding: 1rem 1.5rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.agenda-item {
+  display: flex;
+  gap: 1rem;
+  padding: 0.9rem 1.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  align-items: center;
+  font-size: 0.9rem;
+}
+.agenda-date-badge {
+  background: rgba(41,128,185,0.2);
+  color: var(--sky);
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+@media(max-width:768px){
+  .viescolaire-grid{grid-template-columns:1fr}
+}
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+footer {
+  background: #050e07;
+  color: rgba(255,255,255,0.6);
+  padding: 3rem 2rem;
+  text-align: center;
+}
+.footer-logo {
+  font-family: 'Abril Fatface', serif;
+  font-size: 3rem;
+  color: var(--emerald-light);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.footer-tagline {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+.footer-info { font-size: 0.85rem; line-height: 1.9; }
+.footer-divider {
+  width: 60px;
+  height: 2px;
+  background: var(--emerald);
+  margin: 1.5rem auto;
+}
+
+/* ══════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════ */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ══════════════════════════════════════
+   PRINT / PDF STYLES
+══════════════════════════════════════ */
+@media print {
+  /* Reset scroll/animation */
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+
+  /* Make all fade-in elements visible */
+  .fade-in { opacity: 1 !important; transform: none !important; }
+
+  /* Fix fixed nav — make it static so it doesn't overlap content */
+  nav {
+    position: static !important;
+    width: 100% !important;
+    box-shadow: none !important;
+  }
+
+  /* Remove hero min-height so it doesn't create a blank page */
+  .hero { min-height: unset !important; padding: 3rem 2rem !important; }
+
+  /* ── Culture & Science tabs: show ALL panels, stacked ── */
+  .culture-tabs { display: none !important; }
+  .culture-panel { display: block !important; margin-bottom: 2rem !important; }
+  .culture-panel.active { display: block !important; }
+  /* Add a label before each hidden panel so content is identifiable */
+  #panel-arts::before  { content: "🎨 Arts & Culture"; display: block; font-weight: 700; font-size: 1rem; margin-bottom: 1rem; color: var(--gold-light); }
+  #panel-techno::before { content: "💻 Technologie"; display: block; font-weight: 700; font-size: 1rem; margin-bottom: 1rem; color: var(--gold-light); }
+  /* Change grid to single column for print */
+  .culture-panel, .culture-panel.active {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  /* ── Quiz: show ALL questions ── */
+  .quiz-question-wrap { display: block !important; margin-bottom: 1.5rem !important; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 1rem; }
+  .quiz-next, .quiz-restart { display: none !important; }
+  .quiz-score-screen { display: none !important; }
+
+  /* ── Devinettes: reveal answers ── */
+  .devinette .rep { max-height: none !important; opacity: 1 !important; overflow: visible !important; }
+
+  /* ── Congrats messages hidden (not relevant in print) ── */
+  .mm-congrats { display: none !important; }
+
+  /* ── General layout fixes ── */
+  section { padding: 2.5rem 0 !important; break-inside: avoid; }
+  .container { max-width: 100% !important; padding: 0 1.5rem !important; }
+
+  /* Avoid page breaks inside cards */
+  .culture-item, .card, .article-card, .devinette { break-inside: avoid; }
+
+  /* Background colors: force print */
+  #culture { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav>
+  <div class="nav-logo">🐦 Le Colibri</div>
+  <div class="nav-links">
+    <a href="#editorial" class="nav-link">✍️ Éditorial</a>
+    <a href="#etablissement" class="nav-link">🏫 Établissement</a>
+    <a href="#personnalite" class="nav-link">⭐ Personnalité</a>
+    <a href="#creatures" class="nav-link">🦋 Créatures</a>
+    <a href="#saviezvous" class="nav-link">💡 Le Saviez-Vous</a>
+    <a href="#culture" class="nav-link">🔭 Culture & Science</a>
+    <a href="#detente" class="nav-link">🎮 Coin Détente</a>
+    <a href="#viescolaire" class="nav-link">🎒 Vie Scolaire</a>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<div class="hero">
+  <div class="hero-colibri">🐦</div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Journal Scolaire — CRMEF Rabat — Module TICE</p>
+    <h1 class="hero-title">
+      Le<span>Colibri</span>
+    </h1>
+    <p class="hero-tagline">« Petit oiseau, grandes idées »</p>
+    <div class="hero-meta">
+      <span class="hero-badge">🎓 Encadrante : Mme Essardi Hafida</span>
+      <span class="hero-badge">📚 Module TICE</span>
+      <span class="hero-badge">Numéro 1 · 2026</span>
+    </div>
+  </div>
+  <div class="hero-scroll">Défiler</div>
+</div>
+
+<!-- ═══════════════ EDITORIAL ═══════════════ -->
+<section id="editorial">
+  <div class="container">
+    <div class="editorial-grid fade-in">
+      <div class="editorial-sidebar">
+        <h3>L'équipe de rédaction</h3>
+        <div class="team-member">
+          <div class="team-avatar">✍️</div>
+          <div class="team-info">
+            <div class="team-name">Driss El Hassib</div>
+            <div class="team-role">Responsable de la rédaction</div>
+          </div>
+        </div>
+        <div class="team-member">
+          <div class="team-avatar">🎨</div>
+          <div class="team-info">
+            <div class="team-name">Jamal Quasemy</div>
+            <div class="team-role">Responsable de la mise en page</div>
+          </div>
+        </div>
+        <div class="team-member">
+          <div class="team-avatar">🔍</div>
+          <div class="team-info">
+            <div class="team-name">Amina El Mchachti</div>
+            <div class="team-role">Correctrice</div>
+          </div>
+        </div>
+        <div class="team-member">
+          <div class="team-avatar">📋</div>
+          <div class="team-info">
+            <div class="team-name">Malak El Outmani</div>
+            <div class="team-role">Coordinatrice du projet</div>
+          </div>
+        </div>
+        <div class="team-member">
+          <div class="team-avatar">🌟</div>
+          <div class="team-info">
+            <div class="team-name">Chaimae Mrizak</div>
+            <div class="team-role">Rédactrice</div>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.1);font-size:0.8rem;opacity:0.7;line-height:1.6;">
+          Sous la direction de<br>
+          <strong style="color:var(--gold-light)">Mme Essardi Hafida</strong><br>
+          Module TICE · CRMEF Rabat
+        </div>
+      </div>
+      <div>
+        <div class="section-label" style="color:var(--emerald)">✍️ Rubrique 1</div>
+        <h2 class="section-title">Éditorial</h2>
+        <div class="divider" style="background:var(--emerald)"></div>
+        <div class="editorial-text">
+          <p><span class="editorial-dropcap">B</span>ienvenue dans les pages du <strong>Colibri</strong>, notre tout premier journal scolaire numérique ! Ce projet, né dans le cadre du module TICE, est bien plus qu'un simple exercice académique : c'est un espace de liberté, de créativité et d'expression pour toute notre communauté éducative.</p>
+        </div>
+        <div class="editorial-quote">
+          « Le savoir n'a de valeur que s'il est partagé — et c'est ce que nous faisons, une page à la fois. »
+        </div>
+        <div class="editorial-text">
+          <p>Le colibri, cet oiseau minuscule aux couleurs éclatantes, butine de fleur en fleur avec une énergie inépuisable. C'est exactement l'esprit que nous avons voulu insuffler à ce journal : aller chercher l'information là où elle se trouve, la polliniser, la transformer en quelque chose de beau et d'utile.</p>
+          <p style="margin-top:1.2rem">Dans ce premier numéro, vous découvrirez notre établissement, des portraits inspirants, des faits scientifiques étonnants, un voyage dans le monde animal, et bien sûr un coin détente pour recharger vos batteries intellectuelles. Bonne lecture, et que les idées volent haut — comme le colibri !</p>
+          <p style="margin-top:1.5rem;font-style:italic;opacity:0.7">— La rédaction du Colibri</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ ETABLISSEMENT ═══════════════ -->
+<section id="etablissement">
+  <div class="container">
+    <div class="section-label">🏫 Rubrique 2</div>
+    <h2 class="section-title">Notre Établissement</h2>
+    <div class="divider" style="background:var(--gold)"></div>
+    <div class="etab-grid fade-in">
+      <div>
+        <div class="etab-text">
+          <p>Le <strong style="color:var(--gold-light)">Centre Régional des Métiers de l'Éducation et de la Formation de Rabat (CRMEF Rabat)</strong> est un établissement de formation initiale et continue des cadres de l'éducation nationale.</p>
+          <p style="margin-top:1rem">Héritier d'une longue tradition pédagogique, il forme chaque année des centaines de futurs enseignants et d'encadrants dans un environnement moderne et stimulant. Sa mission première : faire de chaque stagiaire un professionnel compétent, réfléchi et passionné par la transmission du savoir.</p>
+          <p style="margin-top:1rem">Situé dans la capitale administrative du Maroc, le CRMEF Rabat bénéficie d'une position géographique privilégiée et d'un réseau académique de grande qualité. Ses formations couvrent de nombreuses disciplines, avec un accent particulier sur les nouvelles technologies de l'information et de la communication dans l'éducation.</p>
+        </div>
+      </div>
+      <div class="etab-stats">
+        <div class="stat-card">
+          <span class="stat-number">500+</span>
+          <span class="stat-label">Stagiaires par an</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">30+</span>
+          <span class="stat-label">Formateurs expérimentés</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">15+</span>
+          <span class="stat-label">Spécialités de formation</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Engagement pédagogique</span>
+        </div>
+      </div>
+      <div class="etab-map">
+        <h3>🗺️ Équipements & Espaces</h3>
+        <div class="map-grid">
+          <div class="map-item"><span class="map-icon">🖥️</span><span class="map-name">Salles TICE</span></div>
+          <div class="map-item"><span class="map-icon">📚</span><span class="map-name">Bibliothèque</span></div>
+          <div class="map-item"><span class="map-icon">🎭</span><span class="map-name">Amphithéâtre</span></div>
+          <div class="map-item"><span class="map-icon">⚽</span><span class="map-name">Terrain de sport</span></div>
+          <div class="map-item"><span class="map-icon">🍽️</span><span class="map-name">Cafétéria</span></div>
+          <div class="map-item"><span class="map-icon">🔬</span><span class="map-name">Laboratoires</span></div>
+          <div class="map-item"><span class="map-icon">🌿</span><span class="map-name">Espaces verts</span></div>
+          <div class="map-item"><span class="map-icon">🅿️</span><span class="map-name">Parking</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PERSONNALITÉ ═══════════════ -->
+<section id="personnalite">
+  <div class="container">
+    <div class="perso-layout fade-in">
+      <div class="perso-portrait">
+        <div class="perso-badge">⭐ Personnalité du N°</div>
+        <div class="perso-icon">👨‍🏫</div>
+        <div class="perso-portrait-name">M. Driss</div>
+        <div class="perso-portrait-title">Enseignant du Français</div>
+      </div>
+      <div class="perso-content">
+        <div class="section-label" style="color:var(--rust)">⭐ Rubrique 3</div>
+        <h2 class="section-title">Personnalité du Numéro</h2>
+        <div class="divider" style="background:var(--rust)"></div>
+        <p class="perso-quote-big">« La langue française est un jardin qu'il faut cultiver avec amour et précision. »</p>
+        <p class="perso-body">M. Driss, enseignant de français au CRMEF Rabat, est bien plus qu'un professeur de langue : c'est un véritable passeur de culture et un architecte du verbe. Avec une pédagogie vivante et innovante, il sait transformer chaque séance en une aventure linguistique et intellectuelle.</p>
+        <p class="perso-body">Fort d'une expérience riche dans l'enseignement, M. Driss croit profondément en la puissance de la littérature pour éveiller les consciences et affûter les esprits critiques. Il intègre les nouvelles technologies dans ses cours avec une aisance qui inspire ses stagiaires à faire de même dans leurs propres pratiques pédagogiques.</p>
+        <p class="perso-body">C'est d'ailleurs grâce à son enthousiasme contagieux et son soutien indéfectible que ce journal scolaire a pu voir le jour dans le cadre du module TICE. Il représente à nos yeux l'idéal de l'enseignant engagé, créatif et toujours à l'écoute de ses apprenants.</p>
+        <div class="perso-tags">
+          <span class="perso-tag">📖 Littérature</span>
+          <span class="perso-tag">🖊️ Grammaire</span>
+          <span class="perso-tag">💻 TICE</span>
+          <span class="perso-tag">🎓 Pédagogie</span>
+          <span class="perso-tag">🌍 Francophonie</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CRÉATURES ═══════════════ -->
+<section id="creatures">
+  <div class="container">
+    <div class="section-label">🦋 Rubrique 4</div>
+    <h2 class="section-title">Monde des Créatures</h2>
+    <div class="divider" style="background:var(--sage)"></div>
+    <p style="opacity:0.7;max-width:600px;margin-bottom:2.5rem;line-height:1.7">Explorez les merveilles du règne animal. Cinq créatures extraordinaires vous attendent dans ce voyage fascinant à travers la biodiversité de notre planète.</p>
+    <div class="creatures-grid fade-in">
+      <div class="creature-card">
+        <div class="creature-img" style="background:linear-gradient(160deg,#0a2e1a,#1a5c30)">🦁</div>
+        <div class="creature-body">
+          <div class="creature-name">Le Lion d'Afrique</div>
+          <div class="creature-latin">Panthera leo</div>
+          <div class="creature-fact">Le roi de la savane peut rugir si fort qu'on l'entend à 8 km ! Les lionnes assurent 90% des chasses pour le groupe.</div>
+          <span class="creature-status status-vulnerable">⚠️ Vulnérable</span>
+        </div>
+      </div>
+      <div class="creature-card">
+        <div class="creature-img" style="background:linear-gradient(160deg,#0a1e3a,#1a3a6e)">🐳</div>
+        <div class="creature-body">
+          <div class="creature-name">Baleine Bleue</div>
+          <div class="creature-latin">Balaenoptera musculus</div>
+          <div class="creature-fact">Le plus grand animal ayant jamais existé sur Terre. Son cœur est aussi grand qu'une voiture et pèse jusqu'de 600 kg !</div>
+          <span class="creature-status status-en-danger">🔴 En danger</span>
+        </div>
+      </div>
+      <div class="creature-card">
+        <div class="creature-img" style="background:linear-gradient(160deg,#1a0a00,#3d1a00)">🦅</div>
+        <div class="creature-body">
+          <div class="creature-name">Aigle Fauve</div>
+          <div class="creature-latin">Aquila chrysaetos</div>
+          <div class="creature-fact">Avec une vue 8x plus puissante que l'humain, l'aigle royal peut repérer un lapin à 3 km de distance. Il atteint 240 km/h en piqué.</div>
+          <span class="creature-status status-ok">✅ Préoccupation mineure</span>
+        </div>
+      </div>
+      <div class="creature-card">
+        <div class="creature-img" style="background:linear-gradient(160deg,#0a1a30,#162850)">🐬</div>
+        <div class="creature-body">
+          <div class="creature-name">Dauphin Commun</div>
+          <div class="creature-latin">Delphinus delphis</div>
+          <div class="creature-fact">Les dauphins ont des noms ! Chaque individu développe son propre sifflement unique. Ils dorment avec un seul hémisphère cérébral à la fois.</div>
+          <span class="creature-status status-ok">✅ Préoccupation mineure</span>
+        </div>
+      </div>
+      <div class="creature-card">
+        <div class="creature-img" style="background:linear-gradient(160deg,#1a0a1a,#3a1a3a)">🦋</div>
+        <div class="creature-body">
+          <div class="creature-name">Papillon Monarque</div>
+          <div class="creature-latin">Danaus plexippus</div>
+          <div class="creature-fact">Ce petit insecte de 4g effectue une migration de 4 500 km chaque année, sans GPS, en utilisant le soleil comme boussole !</div>
+          <span class="creature-status status-en-danger">🔴 En danger</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ LE SAVIEZ-VOUS ═══════════════ -->
+<section id="saviezvous">
+  <div class="container">
+    <div class="section-label" style="color:var(--sky)">💡 Rubrique 5</div>
+    <h2 class="section-title">Le Saviez-Vous ?</h2>
+    <div class="divider" style="background:var(--sky)"></div>
+    <p class="saviez-intro" style="line-height:1.8;color:#444">Des faits étonnants, surprenants et parfois incroyables pour nourrir votre curiosité et émerveiller votre entourage !</p>
+    <div class="saviez-grid fade-in">
+      <div class="saviez-card">
+        <span class="saviez-icon">🌍</span>
+        <div class="saviez-fact">La Terre n'est pas parfaitement ronde : elle est légèrement aplatie aux pôles et renflée à l'équateur — on appelle cette forme un géoïde.</div>
+      </div>
+      <div class="saviez-card">
+        <span class="saviez-icon">🧠</span>
+        <div class="saviez-fact">Le cerveau humain génère assez d'électricité pour alimenter une petite ampoule LED. Il consomme 20% de toute l'énergie du corps !</div>
+      </div>
+      <div class="saviez-card">
+        <span class="saviez-icon">🐙</span>
+        <div class="saviez-fact">Le poulpe possède trois cœurs, un sang bleu (grâce au cuivre) et neuf cerveaux — un central et un par tentacule.</div>
+      </div>
+      <div class="saviez-card">
+        <span class="saviez-icon">🌊</span>
+        <div class="saviez-fact">Plus de 80% des océans restent inexplorés. Nous connaissons mieux la surface de Mars que le fond de nos mers !</div>
+      </div>
+      <div class="saviez-card">
+        <span class="saviez-icon">🌿</span>
+        <div class="saviez-fact">Les arbres communiquent entre eux sous terre grâce à un réseau de champignons appelé "Wood Wide Web". Ils s'entraident et partagent des nutriments.</div>
+      </div>
+      <div class="saviez-card">
+        <span class="saviez-icon">☀️</span>
+        <div class="saviez-fact">La lumière du soleil met 8 minutes et 20 secondes pour atteindre la Terre. Quand vous regardez le soleil, vous voyez dans le passé !</div>
+      </div>
+    </div>
+    <div class="saviez-choc fade-in">
+      <span class="choc-number">7,5 Milliards</span>
+      <div class="choc-label">d'humains sur Terre — et chacun est unique</div>
+      <p class="choc-desc">La probabilité que vous existiez, avec exactement votre combinaison génétique, est de 1 sur 400 000 milliards. Vous êtes un miracle de probabilité !</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CULTURE & SCIENCE ═══════════════ -->
+<section id="culture">
+  <div class="container">
+    <div class="section-label">🔭 Rubrique 6</div>
+    <h2 class="section-title">Culture & Science</h2>
+    <div class="divider" style="background:var(--lavender)"></div>
+    <div class="culture-tabs" id="cultureTabs">
+      <button class="culture-tab active" onclick="switchTab('sciences')">🔬 Sciences</button>
+      <button class="culture-tab" onclick="switchTab('arts')">🎨 Arts & Culture</button>
+      <button class="culture-tab" onclick="switchTab('techno')">💻 Technologie</button>
+    </div>
+    <div id="panel-sciences" class="culture-panel active fade-in">
+      <div class="culture-item">
+        <span class="culture-item-icon">🧬</span>
+        <h3>ADN : Le Code du Vivant</h3>
+        <p>L'ADN humain contient environ 3 milliards de paires de bases. Si on l'étirait, il mesurerait 2 mètres — et il y en a dans chaque cellule de votre corps !</p>
+      </div>
+      <div class="culture-item">
+        <span class="culture-item-icon">🚀</span>
+        <h3>L'Exploration Spatiale</h3>
+        <p>Depuis Spoutnik en 1957, plus de 6 000 satellites orbitent autour de la Terre. Le télescope James Webb nous offre des images de galaxies formées 13 milliards d'années avant aujourd'hui.</p>
+      </div>
+      <div class="culture-item">
+        <span class="culture-item-icon">⚡</span>
+        <h3>L'Énergie du Futur</h3>
+        <p>La fusion nucléaire, qui alimente le soleil, pourrait fournir une énergie illimitée et propre. Les scientifiques estiment être à une décennie de sa maîtrise commerciale.</p>
+      </div>
+      <div class="culture-item">
+        <span class="culture-item-icon">🌡️</span>
+        <h3>Le Changement Climatique</h3>
+        <p>La température mondiale a augmenté de 1,1°C depuis l'ère pré-industrielle. Chaque fraction de degré compte : limiter le réchauffement à 1,5°C préserverait 70% des récifs coralliens.</p>
+      </div>
+    </div>
+    <div id="panel-arts" class="culture-panel">
+      <div class="culture-item">
+        <span class="culture-item-icon">📖</span>
+        <h3>La Littérature Marocaine</h3>
+        <p>Le Maroc possède une tradition littéraire riche en arabe, en berbère et en français. Tahar Ben Jelloun, Prix Médicis 1987, reste l'un des auteurs francophones les plus lus au monde.</p>
+      </div>
+      <div class="culture-item">
+        <span class="culture-item-icon">🎵</span>
+        <h3>La Musique Andalouse</h3>
+        <p>La musique arabo-andalouse, née en Al-Andalus au IXe siècle, est inscrite au patrimoine immatériel de l'UNESCO. Elle perpétue un héritage culturel d'une richesse inestimable.</p>
+      </div>
+      <div class="culture-item">
+        <span class="culture-item-icon">🏛️</span>
+        <h3>Architecture Islamique</h3>
+        <p>La médina de Fès, Patrimoine Mondial de l'UNESCO, abrite la plus ancienne université du monde encore en activité : l'Université Al Quaraouiyine, fondée en 859.</p>
+      </div>
+      <div class="culture-item">
+        <span class="culture-item-icon">🎬</span>
+        <h3>Le Cinéma Marocain</h3>
+        <p>Le Maroc est devenu un décor prisé du cinéma mondial. Des films comme Lawrence d'Arabie ou Gladiator y ont été tournés. Le Festival de Marrakech attire les plus grandes stars.</p>
+      </div>
+    </div>
+    <div id="panel-techno" class="culture-panel">
+      <div class="culture-item">
+        <span class="culture-item-icon">🤖</span>
+        <h3>Intelligence Artificielle</h3>
+        <p>L'IA transforme l'éducation : systèmes de tutorat adaptatifs, correction automatique, détection des difficultés d'apprentissage. Les enseignants deviennent des guides plutôt que des transmetteurs.</p>
+      </div>
+      <div class="culture-item">
+        <span class="culture-item-icon">📱</span>
+        <h3>Le Numérique au Maroc</h3>
+        <p>Le Maroc compte plus de 40 millions d'utilisateurs d'internet. La stratégie nationale "Maroc Digital" vise à faire du pays un hub numérique régional d'ici 2030.</p>
+      </div>
+      <div class="culture-item">
+        <span class="culture-item-icon">🎮</span>
+        <h3>La Gamification</h3>
+        <p>Intégrer des mécaniques de jeu dans l'apprentissage augmente la motivation de 60%. Des plateformes comme Kahoot ou Quizlet révolutionnent la salle de classe traditionnelle.</p>
+      </div>
+      <div class="culture-item">
+        <span class="culture-item-icon">🌐</span>
+        <h3>TICE & Enseignement</h3>
+        <p>Les Technologies de l'Information et de la Communication pour l'Enseignement permettent de personnaliser les parcours d'apprentissage et d'atteindre des apprenants partout dans le monde.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ COIN DÉTENTE ═══════════════ -->
+<section id="detente">
+  <div class="container">
+    <div class="section-label" style="color:var(--coral)">🎮 Rubrique 7</div>
+    <h2 class="section-title">Coin Détente</h2>
+    <div class="divider" style="background:var(--coral)"></div>
+
+    <!-- Devinettes -->
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:0.5rem">🤔 Devinettes — Cliquez pour révéler !</h3>
+    <p style="color:#888;margin-bottom:1.5rem;font-size:0.9rem">Cliquez sur une devinette pour découvrir la réponse</p>
+    <div class="devinettes-grid fade-in">
+      <div class="devinette" onclick="this.classList.toggle('revealed')">
+        <div class="q">Je parle sans bouche, j'entends sans oreilles, je n'ai pas de corps mais je prends vie quand le vent souffle. Qui suis-je ?</div>
+        <div class="rep">🏔️ L'écho !</div>
+        <div class="devinette-hint">👆 Cliquez pour la réponse</div>
+      </div>
+      <div class="devinette" onclick="this.classList.toggle('revealed')">
+        <div class="q">Plus je sèche, plus je suis mouillée. Qui suis-je ?</div>
+        <div class="rep">🧻 Une serviette !</div>
+        <div class="devinette-hint">👆 Cliquez pour la réponse</div>
+      </div>
+      <div class="devinette" onclick="this.classList.toggle('revealed')">
+        <div class="q">J'ai des villes sans maisons, des forêts sans arbres, de l'eau sans poissons. Qui suis-je ?</div>
+        <div class="rep">🗺️ Une carte géographique !</div>
+        <div class="devinette-hint">👆 Cliquez pour la réponse</div>
+      </div>
+      <div class="devinette" onclick="this.classList.toggle('revealed')">
+        <div class="q">Qu'est-ce qu'un crocodile qui surveille la cour d'école ?</div>
+        <div class="rep">🐊 Un surveil-gator (surveillant) !</div>
+        <div class="devinette-hint">👆 Cliquez pour la réponse</div>
+      </div>
+      <div class="devinette" onclick="this.classList.toggle('revealed')">
+        <div class="q">Je cours toujours et ne me fatigue jamais, je n'ai pas de jambes mais j'avance sans cesse. Qui suis-je ?</div>
+        <div class="rep">⏰ Le temps !</div>
+        <div class="devinette-hint">👆 Cliquez pour la réponse</div>
+      </div>
+      <div class="devinette" onclick="this.classList.toggle('revealed')">
+        <div class="q">Quel est l'animal le plus cultivé ?</div>
+        <div class="rep">🐛 Le ver de bibliothèque !</div>
+        <div class="devinette-hint">👆 Cliquez pour la réponse</div>
+      </div>
+    </div>
+
+    <!-- Quiz Interactif -->
+    <div class="quiz-section fade-in" id="quizSection">
+      <h3>🧠 Quiz Interactif</h3>
+      <p>Testez vos connaissances ! Cliquez sur la bonne réponse pour chaque question.</p>
+      <div class="quiz-counter" id="quizCounter">Question 1 / 5</div>
+
+      <div id="quiz-q-0" class="quiz-question-wrap active">
+        <div class="quiz-q-text">Quelle est la capitale du Maroc ?</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answerQuiz(this, false, 0)">Casablanca</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, true, 0)">Rabat</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, false, 0)">Marrakech</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, false, 0)">Fès</button>
+        </div>
+        <div class="quiz-feedback good" id="fb-good-0">✅ Bravo ! Rabat est bien la capitale administrative du Maroc depuis 1912.</div>
+        <div class="quiz-feedback bad" id="fb-bad-0">❌ Pas tout à fait. La bonne réponse est <strong>Rabat</strong>, capitale administrative du Maroc.</div>
+        <button class="quiz-next" id="next-0" onclick="nextQuestion(1)">Question suivante →</button>
+      </div>
+
+      <div id="quiz-q-1" class="quiz-question-wrap">
+        <div class="quiz-q-text">Combien de planètes composent notre système solaire ?</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answerQuiz(this, false, 1)">7</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, true, 1)">8</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, false, 1)">9</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, false, 1)">10</button>
+        </div>
+        <div class="quiz-feedback good" id="fb-good-1">✅ Excellent ! Depuis 2006, Pluton a été reclassée en "planète naine", portant le total à 8 planètes.</div>
+        <div class="quiz-feedback bad" id="fb-bad-1">❌ Incorrect. Notre système solaire compte <strong>8 planètes</strong> depuis la reclassification de Pluton en 2006.</div>
+        <button class="quiz-next" id="next-1" onclick="nextQuestion(2)">Question suivante →</button>
+      </div>
+
+      <div id="quiz-q-2" class="quiz-question-wrap">
+        <div class="quiz-q-text">Quelle est la langue la plus parlée au monde ?</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answerQuiz(this, false, 2)">Espagnol</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, false, 2)">Anglais</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, true, 2)">Mandarin (Chinois)</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, false, 2)">Arabe</button>
+        </div>
+        <div class="quiz-feedback good" id="fb-good-2">✅ Très bien ! Le mandarin est la langue maternelle de plus de 900 millions de personnes.</div>
+        <div class="quiz-feedback bad" id="fb-bad-2">❌ Pas exactement. Le <strong>Mandarin (Chinois)</strong> est la langue maternelle la plus parlée avec ~900 millions de locuteurs natifs.</div>
+        <button class="quiz-next" id="next-2" onclick="nextQuestion(3)">Question suivante →</button>
+      </div>
+
+      <div id="quiz-q-3" class="quiz-question-wrap">
+        <div class="quiz-q-text">Quelle est la plus grande forêt du monde ?</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answerQuiz(this, false, 3)">Forêt du Congo</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, true, 3)">Forêt Amazonienne</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, false, 3)">Taïga sibérienne</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, false, 3)">Forêt de Daintree</button>
+        </div>
+        <div class="quiz-feedback good" id="fb-good-3">✅ Parfait ! L'Amazonie couvre 5,5 millions de km² et abrite 10% de toutes les espèces vivantes sur Terre.</div>
+        <div class="quiz-feedback bad" id="fb-bad-3">❌ Non. La <strong>Forêt Amazonienne</strong> est la plus grande forêt tropicale du monde avec 5,5 millions de km².</div>
+        <button class="quiz-next" id="next-3" onclick="nextQuestion(4)">Question suivante →</button>
+      </div>
+
+      <div id="quiz-q-4" class="quiz-question-wrap">
+        <div class="quiz-q-text">Qui a inventé le téléphone ?</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answerQuiz(this, false, 4)">Thomas Edison</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, false, 4)">Nikola Tesla</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, true, 4)">Alexander Graham Bell</button>
+          <button class="quiz-opt" onclick="answerQuiz(this, false, 4)">Guglielmo Marconi</button>
+        </div>
+        <div class="quiz-feedback good" id="fb-good-4">✅ Bravo ! Alexander Graham Bell a déposé le brevet du téléphone le 7 mars 1876.</div>
+        <div class="quiz-feedback bad" id="fb-bad-4">❌ Incorrect. <strong>Alexander Graham Bell</strong> a inventé le téléphone et déposé son brevet en 1876.</div>
+        <button class="quiz-next" id="next-4" onclick="showScore()">Voir mon score →</button>
+      </div>
+
+      <div class="quiz-score-screen" id="quizScore">
+        <div class="score-big" id="scoreBig">0/5</div>
+        <div class="score-msg" id="scoreMsg">Bien joué !</div>
+        <button class="quiz-restart" onclick="restartQuiz()">🔄 Recommencer le quiz</button>
+      </div>
+    </div>
+
+    <!-- Mots Mêlés -->
+    <div class="motsmeles-section fade-in">
+      <h3>🔠 Mots Mêlés — Trouvez les mots cachés !</h3>
+      <p>Cliquez sur les lettres pour sélectionner un mot (horizontalement ou verticalement). Les mots à trouver sont listés à droite.</p>
+      <div class="mm-layout">
+        <div class="mm-grid-wrap">
+          <div id="mm-grid"></div>
+        </div>
+        <div class="mm-words">
+          <h4>Mots à trouver</h4>
+          <div id="mm-word-list"></div>
+          <div class="mm-congrats" id="mmCongrats">🎉 Félicitations ! Vous avez trouvé tous les mots !</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════ VIE SCOLAIRE ═══════════════ -->
+<style>
+/* Tools Grid */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.2rem;
+  margin-bottom: 1rem;
+}
+.tool-card {
+  background: rgba(255,255,255,0.06);
+  border: 2px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.tool-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--tc, var(--sky));
+}
+.tool-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--tc, var(--sky));
+  box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+}
+.tool-logo { font-size: 2.2rem; margin-bottom: 0.7rem; display: block; }
+.tool-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.3rem;
+}
+.tool-tag {
+  display: inline-block;
+  background: var(--tc, var(--sky));
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 100px;
+  margin-bottom: 0.8rem;
+  opacity: 0.85;
+}
+.tool-desc { font-size: 0.85rem; line-height: 1.7; color: rgba(255,255,255,0.7); }
+.tool-presenters { margin-top: 1rem; font-size: 0.75rem; color: rgba(255,255,255,0.4); font-style: italic; }
+
+/* Activités */
+.activites-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+.activite-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 1.8rem;
+  text-align: center;
+  transition: all 0.3s;
+}
+.activite-card:hover { background: rgba(255,255,255,0.09); transform: translateY(-4px); }
+.activite-icon { font-size: 2.5rem; display: block; margin-bottom: 0.8rem; }
+.activite-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--gold-light);
+  margin-bottom: 0.7rem;
+}
+.activite-desc { font-size: 0.88rem; line-height: 1.7; color: rgba(255,255,255,0.65); }
+
+/* Temoignages 2 */
+.temo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.2rem;
+}
+.temoignage2 {
+  background: rgba(255,255,255,0.05);
+  border-left: 4px solid var(--sky);
+  border-radius: 0 12px 12px 0;
+  padding: 1.3rem 1.5rem;
+  transition: all 0.3s;
+}
+.temoignage2:nth-child(2) { border-color: var(--lavender); }
+.temoignage2:nth-child(3) { border-color: var(--sage); }
+.temoignage2:nth-child(4) { border-color: var(--gold); }
+.temoignage2:nth-child(5) { border-color: var(--coral); }
+.temoignage2:hover { background: rgba(255,255,255,0.09); }
+.temo2-quote {
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 0.8rem;
+}
+.temo2-quote::before { content: '« '; }
+.temo2-quote::after { content: ' »'; }
+.temo2-author { font-size: 0.8rem; font-weight: 700; color: var(--sky); }
+.temoignage2:nth-child(2) .temo2-author { color: var(--lavender); }
+.temoignage2:nth-child(3) .temo2-author { color: var(--sage); }
+.temoignage2:nth-child(4) .temo2-author { color: var(--gold-light); }
+.temoignage2:nth-child(5) .temo2-author { color: var(--coral); }
+
+@media(max-width:768px){
+  .activites-grid { grid-template-columns: 1fr; }
+  .tools-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+<section id="viescolaire">
+  <div class="container">
+    <div class="section-label">🎒 Rubrique 8</div>
+    <h2 class="section-title">Vie Scolaire</h2>
+    <div class="divider" style="background:var(--sky)"></div>
+    <p style="color:rgba(255,255,255,0.65);max-width:650px;line-height:1.8;margin-bottom:3rem;font-size:1rem">
+      Le module TICE, c'est bien plus que des cours — c'est une aventure numérique vécue ensemble ! Voici un aperçu de ce qui a animé notre vie scolaire cette année. 🚀
+    </p>
+
+    <!-- OUTILS EN VEDETTE -->
+    <h3 style="font-family:'Playfair Display',serif;color:var(--gold-light);font-size:1.4rem;margin-bottom:1.5rem">🎤 Les Exposés — Nos Outils Numériques à la Loupe</h3>
+    <div class="tools-grid fade-in">
+
+      <div class="tool-card" style="--tc:#4255ff">
+        <span class="tool-logo">💙</span>
+        <div class="tool-name">Quizlet</div>
+        <span class="tool-tag">Mémorisation</span>
+        <div class="tool-desc">Flashcards intelligentes, modes d'apprentissage adaptatifs, tests automatiques… Quizlet révolutionne la façon de mémoriser le vocabulaire et les notions clés. Notre exposé a bluffé la salle avec une démo en direct !</div>
+        <div class="tool-presenters">👥 Exposé présenté en classe</div>
+      </div>
+
+      <div class="tool-card" style="--tc:#7d2ae8">
+        <span class="tool-logo">🎨</span>
+        <div class="tool-name">Canva</div>
+        <span class="tool-tag">Design & Créativité</span>
+        <div class="tool-desc">Fiches pédagogiques, affiches, présentations visuelles… Canva transforme n'importe quel enseignant en graphiste ! L'exposé a montré comment créer en 10 minutes un support digne d'un professionnel.</div>
+        <div class="tool-presenters">👥 Exposé présenté en classe</div>
+      </div>
+
+      <div class="tool-card" style="--tc:#e21b3c">
+        <span class="tool-logo">🎮</span>
+        <div class="tool-name">Kahoot !</div>
+        <span class="tool-tag">Gamification</span>
+        <div class="tool-desc">Quiz en temps réel, ambiance de jeu, musique entraînante… Kahoot transforme l'évaluation en moment festif. L'exposé s'est terminé par un vrai Kahoot joué en classe — ambiance garantie ! 🔥</div>
+        <div class="tool-presenters">👥 Exposé présenté en classe</div>
+      </div>
+
+      <div class="tool-card" style="--tc:#d4a017">
+        <span class="tool-logo">📰</span>
+        <div class="tool-name">Madmagz</div>
+        <span class="tool-tag">Journal Numérique</span>
+        <div class="tool-desc">La plateforme qui a inspiré ce journal ! Madmagz permet de créer des magazines numériques professionnels sans compétences techniques. Un outil idéal pour les projets collaboratifs en classe.</div>
+        <div class="tool-presenters">👥 Exposé présenté en classe</div>
+      </div>
+
+      <div class="tool-card" style="--tc:#ff6600">
+        <span class="tool-logo">📌</span>
+        <div class="tool-name">Padlet</div>
+        <span class="tool-tag">Collaboration</span>
+        <div class="tool-desc">Un tableau collaboratif virtuel où chacun épingle idées, liens, images et vidéos en temps réel. Parfait pour le brainstorming, les travaux de groupe et les partages de ressources pédagogiques.</div>
+        <div class="tool-presenters">👥 Exposé présenté en classe</div>
+      </div>
+
+    </div>
+
+    <!-- ACTIVITÉS -->
+    <h3 style="font-family:'Playfair Display',serif;color:var(--gold-light);font-size:1.4rem;margin:3rem 0 1.5rem">⚡ La Vie en Module TICE</h3>
+    <div class="activites-grid fade-in">
+
+      <div class="activite-card">
+        <span class="activite-icon">🤝</span>
+        <div class="activite-title">Travaux de Groupe</div>
+        <div class="activite-desc">Répartis en équipes, nous avons appris à collaborer, à déléguer et à valoriser les compétences de chacun. Chaque projet était une leçon de travail collectif autant que de numérique.</div>
+      </div>
+
+      <div class="activite-card">
+        <span class="activite-icon">🎙️</span>
+        <div class="activite-title">Présentations Orales</div>
+        <div class="activite-desc">Face à nos pairs et à Mme Essardi, nous avons présenté nos recherches sur les outils TICE. Une expérience formatrice qui nous prépare à animer nos futures classes avec assurance et clarté.</div>
+      </div>
+
+      <div class="activite-card">
+        <span class="activite-icon">💬</span>
+        <div class="activite-title">Débats & Discussions</div>
+        <div class="activite-desc">« Le numérique remplace-t-il l'enseignant ? » Des échanges animés qui ont révélé nos convictions pédagogiques et aiguisé notre esprit critique pour devenir des enseignants réfléchis.</div>
+      </div>
+
+    </div>
+
+    <!-- TEMOIGNAGES -->
+    <h3 style="font-family:'Playfair Display',serif;color:var(--gold-light);font-size:1.4rem;margin:3rem 0 1.5rem">💬 Ce qu'ils en disent…</h3>
+    <div class="temo-grid fade-in">
+      <div class="temoignage2">
+        <div class="temo2-quote">Kahoot en classe, c'est magique. Même les stagiaires les plus discrets rivalisent d'ardeur pour répondre en premier !</div>
+        <div class="temo2-author">— Chaimae Mrizak</div>
+      </div>
+      <div class="temoignage2">
+        <div class="temo2-quote">Grâce à Canva, j'ai enfin des fiches pédagogiques dont je suis fière. Le numérique au service de la beauté et du sens.</div>
+        <div class="temo2-author">— Malak El Outmani</div>
+      </div>
+      <div class="temoignage2">
+        <div class="temo2-quote">Padlet a révolutionné nos séances de brainstorming. En 5 minutes, tout le groupe contribue, même les plus timides.</div>
+        <div class="temo2-author">— Amina El Mchachti</div>
+      </div>
+      <div class="temoignage2">
+        <div class="temo2-quote">Les débats en cours de TICE m'ont appris à défendre mes idées avec des arguments solides. Une compétence clé pour l'enseignant de demain.</div>
+        <div class="temo2-author">— Jamal Quasemy</div>
+      </div>
+      <div class="temoignage2">
+        <div class="temo2-quote">Créer ce journal avec Madmagz, c'était le projet le plus enrichissant du module. On a tout appris : rédiger, concevoir, collaborer.</div>
+        <div class="temo2-author">— Driss El Hassib</div>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <span class="footer-logo">🐦</span>
+  <div class="footer-tagline" style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.2rem;color:rgba(255,255,255,0.5);margin-bottom:1rem">« Petit oiseau, grandes idées »</div>
+  <div class="footer-divider"></div>
+  <div class="footer-info">
+    <strong style="color:#fff">Le Colibri</strong> — Journal Scolaire Numérique · CRMEF Rabat<br>
+    Module TICE · Encadrante : <strong style="color:var(--emerald-light)">Mme Essardi Hafida</strong><br><br>
+    Élaboré par : Driss El Hassib · Jamal Quasemy · Amina El Mchachti · Malak El Outmani · Chaimae Mrizak<br><br>
+    <span style="font-size:0.8rem;opacity:0.4">© 2026 Le Colibri — Tous droits réservés</span>
+  </div>
+</footer>
+
+<script>
+// ══════════════════════════════════════
+// FADE IN OBSERVER
+// ══════════════════════════════════════
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ══════════════════════════════════════
+// CULTURE TABS
+// ══════════════════════════════════════
+function switchTab(tab) {
+  document.querySelectorAll('.culture-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.culture-panel').forEach(p => p.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('panel-' + tab).classList.add('active');
+}
+
+// ══════════════════════════════════════
+// QUIZ
+// ══════════════════════════════════════
+let score = 0;
+let answered = [false, false, false, false, false];
+
+function answerQuiz(btn, isCorrect, qIdx) {
+  if (answered[qIdx]) return;
+  answered[qIdx] = true;
+  const opts = btn.closest('.quiz-options').querySelectorAll('.quiz-opt');
+  opts.forEach(o => o.style.pointerEvents = 'none');
+  if (isCorrect) {
+    btn.classList.add('correct');
+    score++;
+    document.getElementById('fb-good-' + qIdx).classList.add('show');
+  } else {
+    btn.classList.add('wrong');
+    opts.forEach(o => {
+      if (!o.classList.contains('wrong')) o.classList.add('reveal');
+    });
+    document.getElementById('fb-bad-' + qIdx).classList.add('show');
+  }
+  document.getElementById('next-' + qIdx).classList.add('show');
+}
+
+function nextQuestion(nextIdx) {
+  document.querySelectorAll('.quiz-question-wrap').forEach(w => w.classList.remove('active'));
+  document.getElementById('quiz-q-' + nextIdx).classList.add('active');
+  document.getElementById('quizCounter').textContent = 'Question ' + (nextIdx+1) + ' / 5';
+}
+
+function showScore() {
+  document.querySelectorAll('.quiz-question-wrap').forEach(w => w.classList.remove('active'));
+  document.getElementById('quizCounter').style.display = 'none';
+  const scoreScreen = document.getElementById('quizScore');
+  scoreScreen.classList.add('show');
+  document.getElementById('scoreBig').textContent = score + '/5';
+  const msgs = ['', 'Continuez à apprendre ! 📚', 'Pas mal du tout ! 😊', 'Bien joué ! 👍', 'Excellent ! 🌟', 'Parfait ! Vous êtes un génie ! 🏆'];
+  document.getElementById('scoreMsg').textContent = msgs[score] || 'Bravo !';
+}
+
+function restartQuiz() {
+  score = 0;
+  answered = [false, false, false, false, false];
+  document.getElementById('quizScore').classList.remove('show');
+  document.getElementById('quizCounter').style.display = 'block';
+  document.getElementById('quizCounter').textContent = 'Question 1 / 5';
+  document.querySelectorAll('.quiz-question-wrap').forEach(w => w.classList.remove('active'));
+  document.querySelectorAll('.quiz-opt').forEach(o => {
+    o.classList.remove('correct','wrong','reveal');
+    o.style.pointerEvents = '';
+  });
+  document.querySelectorAll('.quiz-feedback').forEach(f => f.classList.remove('show'));
+  document.querySelectorAll('.quiz-next').forEach(n => n.classList.remove('show'));
+  document.getElementById('quiz-q-0').classList.add('active');
+}
+
+// ══════════════════════════════════════
+// MOTS MÊLÉS
+// ══════════════════════════════════════
+const MM_WORDS = ['COLIBRI','RABAT','SCIENCE','NATURE','LANGUE','FRANCE','TICE'];
+const GRID_SIZE = 12;
+let grid = [];
+let wordPositions = {};
+let selection = [];
+let foundWords = new Set();
+
+function initWordSearch() {
+  grid = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(''));
+  wordPositions = {};
+
+  const placed = [];
+  const shuffle = arr => arr.sort(() => Math.random() - 0.5);
+
+  for (const word of MM_WORDS) {
+    let placed_word = false;
+    for (let attempts = 0; attempts < 200; attempts++) {
+      const dirs = shuffle([[0,1],[1,0]]);
+      for (const [dr, dc] of dirs) {
+        const maxR = dr === 0 ? GRID_SIZE : GRID_SIZE - word.length;
+        const maxC = dc === 0 ? GRID_SIZE : GRID_SIZE - word.length;
+        const startR = Math.floor(Math.random() * maxR);
+        const startC = Math.floor(Math.random() * maxC);
+        let canPlace = true;
+        const cells = [];
+        for (let i = 0; i < word.length; i++) {
+          const r = startR + i * dr;
+          const c = startC + i * dc;
+          if (grid[r][c] !== '' && grid[r][c] !== word[i]) { canPlace = false; break; }
+          cells.push([r, c]);
+        }
+        if (canPlace) {
+          for (let i = 0; i < word.length; i++) grid[cells[i][0]][cells[i][1]] = word[i];
+          wordPositions[word] = cells.map(([r,c]) => `${r}-${c}`);
+          placed_word = true;
+          break;
+        }
+      }
+      if (placed_word) break;
+    }
+  }
+
+  const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  for (let r = 0; r < GRID_SIZE; r++)
+    for (let c = 0; c < GRID_SIZE; c++)
+      if (grid[r][c] === '') grid[r][c] = alpha[Math.floor(Math.random() * alpha.length)];
+
+  renderGrid();
+  renderWordList();
+}
+
+function renderGrid() {
+  const container = document.getElementById('mm-grid');
+  container.innerHTML = '';
+  for (let r = 0; r < GRID_SIZE; r++) {
+    for (let c = 0; c < GRID_SIZE; c++) {
+      const cell = document.createElement('div');
+      cell.className = 'mm-cell';
+      cell.textContent = grid[r][c];
+      cell.dataset.pos = `${r}-${c}`;
+      cell.addEventListener('click', () => selectCell(r, c, cell));
+      container.appendChild(cell);
+    }
+  }
+}
+
+function renderWordList() {
+  const list = document.getElementById('mm-word-list');
+  list.innerHTML = '';
+  MM_WORDS.forEach(w => {
+    const d = document.createElement('div');
+    d.className = 'mm-word';
+    d.id = 'mm-word-' + w;
+    d.textContent = w;
+    list.appendChild(d);
+  });
+}
+
+function selectCell(r, c, cell) {
+  const pos = `${r}-${c}`;
+  const idx = selection.findIndex(s => s.pos === pos);
+  if (idx !== -1) {
+    selection.splice(idx, 1);
+    cell.classList.remove('selected');
+  } else {
+    selection.push({ r, c, pos, cell });
+    cell.classList.add('selected');
+  }
+  checkSelection();
+}
+
+function checkSelection() {
+  if (selection.length < 2) return;
+  const selPosSet = new Set(selection.map(s => s.pos));
+  for (const word of MM_WORDS) {
+    if (foundWords.has(word)) continue;
+    const wPos = wordPositions[word];
+    if (!wPos) continue;
+    const wSet = new Set(wPos);
+    if (selPosSet.size === wSet.size && [...selPosSet].every(p => wSet.has(p))) {
+      foundWords.add(word);
+      selection.forEach(s => {
+        s.cell.classList.remove('selected');
+        s.cell.classList.add('found');
+      });
+      selection = [];
+      document.getElementById('mm-word-' + word).classList.add('found');
+      if (foundWords.size === MM_WORDS.length) {
+        document.getElementById('mmCongrats').classList.add('show');
+      }
+      return;
+    }
+  }
+}
+
+initWordSearch();
+</script>
+</body>
+</html>
